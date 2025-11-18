@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Activities - Baesa Adventist Academy</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fc;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar (Copied from main site) */
+    .navbar {
+      background: #00264d;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .school-name {
+      margin-left: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .navbar ul li a:hover {
+      background-color: #1d4baf;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #00264d;
+      min-width: 180px;
+      border-radius: 5px;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #00264d;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      #menu-checkbox:checked ~ ul {
+        display: flex;
+      }
+
+      .navbar ul li {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 90px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('baa1.jpg') no-repeat center center / cover;
+      min-height: 50vh;
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    /* Activities Section */
+    .activities {
+      padding: 60px 20px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .activities h2 {
+      color: #004080;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .activity-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .activity-card {
+      background: #f4f7fa;
+      border: 1px solid #d9e2ef;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .activity-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .activity-card .content {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .activity-card h3 {
+      color: #004080;
+      margin-bottom: 10px;
+    }
+
+    .activity-card p {
+      font-size: 16px;
+      color: #333;
+    }
+
+    /* Footer (UNCHANGED) */
+    .footer {
+      background: #00264d;
+      color: white;
+      padding: 30px 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .footer-column {
+      flex: 1;
+      margin: 10px;
+      min-width: 200px;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      border-bottom: 2px solid #66b3ff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .footer a {
+      color: #66b3ff;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      border-top: 1px solid #335577;
+      padding-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo" />
+      <span class="school-name">Baesa Adventist Academy</span>
+    </div>
+
+    <input type="checkbox" id="menu-checkbox" />
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <ul>
+      <li><a href="Website.html">Announcement</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+      <li><a href="activities.html" style="background:#1d4baf;">Activities</a></li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Our School Activities</h1>
+    <p>Celebrating Learning, Service, and Fellowship</p>
+  </section>
+
+  <!-- Activities Section -->
+  <section class="activities">
+    <h2>Featured School Activities</h2>
+    <div class="activity-grid">
+      <div class="activity-card">
+        <img src="activity1.jpg" alt="Foundation Day">
+        <div class="content">
+          <h3>Foundation Day Celebration</h3>
+          <p>A day filled with joy, performances, and memories as we celebrate the founding of Baesa Adventist Academy.</p>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img src="activity2.jpg" alt="Community Service">
+        <div class="content">
+          <h3>Community Outreach</h3>
+          <p>Students and teachers share kindness through feeding programs, medical missions, and clean-up drives.</p>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img src="activity3.jpg" alt="Sports Festival">
+        <div class="content">
+          <h3>Sports Festival</h3>
+          <p>Promoting teamwork, health, and school spirit through exciting competitions and athletic events.</p>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img src="activity4.jpg" alt="Spiritual Week">
+        <div class="content">
+          <h3>Spiritual Emphasis Week</h3>
+          <p>A week of reflection and renewal with devotionals and talks that strengthen faith and fellowship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (Unchanged) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>📞 Contact Us</h3>
+        <p>Baesa, Quezon City, Philippines</p>
+        <p>Phone: +63 912 345 6789</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>📧 Email</h3>
+        <p><a href="mailto:info@baesaacademy.edu.ph">info@baesaacademy.edu.ph</a></p>
+        <p><a href="mailto:support@baesaacademy.edu.ph">support@baesaacademy.edu.ph</a></p>
+      </div>
+
+      <div class="footer-column">
+        <h3>📂 Records</h3>
+        <p><a href="#">Request Transcript</a></p>
+        <p><a href="#">Student Records</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Baesa Adventist Academy. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

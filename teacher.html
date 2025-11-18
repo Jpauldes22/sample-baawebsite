@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Teachers - Baesa Adventist Academy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f8f9fc;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      background: rgba(0, 64, 128, 1);
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    /* transparent effect when hovered */
+    .navbar:hover {
+      background: rgba(0, 64, 128, 0.85);
+      backdrop-filter: blur(6px);
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      width: 45px;
+      height: 45px;
+    }
+
+    .school-name {
+      margin-left: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Dropdown */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: rgba(0, 64, 128, 0.95);
+      min-width: 180px;
+      border-radius: 5px;
+      top: 100%;
+      left: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Hamburger for mobile */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: white;
+      margin: 4px 0;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+
+    /* === CONTENT === */
+    .content {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 80px);
+    }
+
+    .side-nav {
+      width: 220px;
+      background-color: #003366;
+      padding-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .side-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 20px;
+      width: 100%;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .side-nav a:hover {
+      background-color: #0066cc;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px;
+      text-align: center;
+      overflow-y: auto;
+      background-color: white;
+    }
+
+    main h1 {
+      color: #004080;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    main p {
+      color: #555;
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    /* TEACHER GRID */
+    .teacher-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      padding-bottom: 80px;
+    }
+
+    .teacher-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .teacher-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #004080;
+    }
+
+    .teacher-card h3 {
+      color: #004080;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .teacher-card p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    footer {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 992px) {
+      .navbar ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: rgba(0, 64, 128, 0.95);
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        display: none;
+        backdrop-filter: blur(8px);
+      }
+
+      .navbar ul.show {
+        display: flex;
+      }
+
+      .navbar ul li {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        flex-direction: column;
+      }
+
+      .side-nav {
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        padding: 10px 0;
+      }
+
+      .side-nav a {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      main {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo">
+      <span class="school-name">Baesa Adventist Academy</span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="nav-links">
+      <li><a href="Website.html">Announcement</a></li>
+
+      <li class="dropdown">
+        <a href="#">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">About</a>
+        <div class="dropdown-content">
+          <a href="history.html">History</a>
+          <a href="mission.html">Mission Statement</a>
+        </div>
+      </li>
+
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <aside class="side-nav">
+      <a href="#faculty">Faculty</a>
+      <a href="#staff">Staff</a>
+      <a href="#departments">Departments</a>
+      <a href="#contact">Contact Office</a>
+    </aside>
+
+    <main>
+      <h1>Meet Our Dedicated Teachers</h1>
+      <p>Guiding our students toward academic excellence and spiritual growth.</p>
+
+      <section class="teacher-container">
+        <div class="teacher-card"><img src="teacher1.jpg" alt=""><h3>Mrs. Maria Santos</h3><p>Principal / Values Education</p></div>
+        <div class="teacher-card"><img src="teacher2.jpg" alt=""><h3>Mr. John Dela Cruz</h3><p>Mathematics Teacher</p></div>
+        <div class="teacher-card"><img src="teacher3.jpg" alt=""><h3>Ms. Angela Reyes</h3><p>English Teacher</p></div>
+        <div class="teacher-card"><img src="teacher4.jpg" alt=""><h3>Mr. Carlo Mendoza</h3><p>Science Teacher</p></div>
+        <div class="teacher-card"><img src="teacher5.jpg" alt=""><h3>Mrs. Liza Bautista</h3><p>Filipino Teacher</p></div>
+        <div class="teacher-card"><img src="jaden.jpg" alt=""><h3>Mr. Mangubat</h3><p>Boy Puno ng saging</p></div>
+        <div class="teacher-card"><img src="teacher6.jpg" alt=""><h3>Mr. James Perez</h3><p>MAPEH Teacher</p></div>
+        <div class="teacher-card"><img src="teacher7.jpg" alt=""><h3>Ms. Hannah Cruz</h3><p>Araling Panlipunan</p></div>
+        <div class="teacher-card"><img src="teacher8.jpg" alt=""><h3>Mr. Albert Ramos</h3><p>Christian Living</p></div>
+        <div class="teacher-card"><img src="teacher9.jpg" alt=""><h3>Ms. Karen Lopez</h3><p>Kindergarten Adviser</p></div>
+        <div class="teacher-card"><img src="teacher10.jpg" alt=""><h3>Mr. Joseph Lim</h3><p>PE Teacher</p></div>
+        <div class="teacher-card"><img src="teacher11.jpg" alt=""><h3>Ms. Denise Tan</h3><p>Science Teacher</p></div>
+        <div class="teacher-card"><img src="teacher12.jpg" alt=""><h3>Mr. Paulo Garcia</h3><p>Math / Statistics</p></div>
+        <div class="teacher-card"><img src="teacher13.jpg" alt=""><h3>Ms. Rica Navarro</h3><p>English / Literature</p></div>
+        <div class="teacher-card"><img src="teacher14.jpg" alt=""><h3>Mr. Felix Ramos</h3><p>History / Social Studies</p></div>
+        <div class="teacher-card"><img src="teacher15.jpg" alt=""><h3>Ms. Joanna Cruz</h3><p>Music Teacher</p></div>
+        <div class="teacher-card"><img src="teacher16.jpg" alt=""><h3>Mr. Nathan Torres</h3><p>Physical Education</p></div>
+        <div class="teacher-card"><img src="teacher17.jpg" alt=""><h3>Ms. Carla Mendoza</h3><p>Science / Biology</p></div>
+        <div class="teacher-card"><img src="teacher18.jpg" alt=""><h3>Mr. Vincent Uy</h3><p>ICT Assistant</p></div>
+        <div class="teacher-card"><img src="teacher19.jpg" alt=""><h3>Ms. Trisha Gomez</h3><p>Guidance Counselor</p></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    © 2025 Baesa Adventist Academy | All Rights Reserved
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      menuToggle.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>

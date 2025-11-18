@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior High School - Baesa Adventist Academy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fff;
+      color: #222;
+      line-height: 1.6;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background: #004080;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .navbar img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .school-name {
+      margin-left: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      background: #0066cc;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #004080;
+      min-width: 180px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #0066cc;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    /* ===== Banner ===== */
+    .banner {
+      background: url('students.jpg') no-repeat center center;
+      background-size: cover;
+      height: 350px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .banner h1 {
+      position: relative;
+      color: #fff;
+      font-size: 32px;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ===== Content ===== */
+    .content-container {
+      display: flex;
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 40px 60px;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+    }
+
+    .left {
+      width: 30%;
+      border-right: 1px solid #ccc;
+      padding-right: 30px;
+    }
+
+    .left h2 {
+      font-size: 24px;
+      border-bottom: 2px solid #000;
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+    }
+
+    .left h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: #a31313;
+      margin-bottom: 10px;
+    }
+
+    .left a {
+      display: block;
+      color: #000;
+      text-decoration: none;
+      margin: 6px 0;
+      transition: 0.3s;
+    }
+
+    .left a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+
+    .right {
+      width: 70%;
+      padding-left: 40px;
+    }
+
+    .right h1 {
+      color: #7a1111;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .right h2 {
+      font-size: 18px;
+      margin-top: 25px;
+      font-weight: bold;
+    }
+
+    .right p {
+      margin: 10px 0;
+      text-align: justify;
+    }
+
+    .right a {
+      color: #a31313;
+      text-decoration: none;
+    }
+
+    .right a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: #cce0ff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #004080;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      #menu-checkbox:checked~ul {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .content-container {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .left {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 20px;
+      }
+
+      .right {
+        width: 100%;
+        padding-left: 0;
+        margin-top: 20px;
+      }
+
+      .banner h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo">
+      <span class="school-name">Baesa Adventist Academy</span>
+    </div>
+
+    <input type="checkbox" id="menu-checkbox">
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <ul>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="Website.html">Announcement</a></li>
+
+      <li class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">About</a>
+        <div class="dropdown-content">
+          <a href="history.html">History</a>
+          <a href="mission.html">Mission Statement</a>
+        </div>
+      </li>
+
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner -->
+  <div class="banner">
+    <h1>Junior High School</h1>
+  </div>
+
+  <!-- Content -->
+  <div class="content-container">
+    <div class="left">
+      <h2>HIGH SCHOOL</h2>
+      <h3>PROGRAMS</h3>
+      <a href="highschool.html">Junior High School</a>
+      <a href="seniorhigh.html">Senior High School</a>
+    </div>
+
+    <div class="right">
+      <h1>NLAC Academy is an ESC-participating school!</h1>
+
+      <h2>What is ESC?</h2>
+      <p>
+        Education Service Contracting (ESC) is a partnership program by the Department of Education (DepEd)
+        aimed at decongesting overcrowded public junior high schools. In ESC, the excess capacities of certified
+        private junior high schools are “contracted” through slot allocations for students who would otherwise
+        have gone to public schools. The slots come with subsidies called ESC grants, and program beneficiaries
+        are called ESC grantees.
+      </p>
+
+      <p>
+        ESC aims to make quality junior high school education accessible by providing financial assistance to
+        deserving elementary school graduates who wish to study junior high in private schools.
+      </p>
+
+      <p>
+        ESC grantees are assured of financial assistance throughout junior high school as long as they meet
+        the requirements for regular promotion in each grade level.
+      </p>
+
+      <p>
+        For more information about the program, please visit this link:
+        <a href="https://peac.org.ph/educational-service-contracting-esc/">https://peac.org.ph/educational-service-contracting-esc/</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Baesa Adventist Academy | All Rights Reserved</p>
+    <p>
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="contact.html">Contact Us</a> |
+      <a href="#top">Back to Top</a>
+    </p>
+  </footer>
+</body>
+</html>

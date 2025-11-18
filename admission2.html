@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baesa Adventist Academy | Tuition and Fees</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fc;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: #00264d;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .school-name {
+      margin-left: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      margin: 6px 0 0 0; /* 🔹 slightly lower the buttons */
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .navbar ul li a:hover {
+      background-color: #1d4baf;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #00264d;
+      min-width: 180px;
+      border-radius: 5px;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #00264d;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      #menu-checkbox:checked ~ ul {
+        display: flex;
+      }
+
+      .navbar ul li {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* ===== BANNER ===== */
+    .banner {
+      background: url('baa1.jpg') no-repeat center center;
+      background-size: cover;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .banner-content {
+      position: relative;
+      color: #fff;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .banner h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .banner p {
+      margin-top: 8px;
+      font-size: 18px;
+    }
+
+    /* ===== SUBNAV ===== */
+    .subnav {
+      background-color: #00264d;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* ===== CONTENT ===== */
+    .content {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      padding: 40px 50px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      color: #004080;
+      margin-top: 40px;
+      margin-bottom: 10px;
+      font-size: 22px;
+      border-bottom: 2px solid #004080;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    h3 {
+      margin-top: 20px;
+      font-size: 17px;
+      color: #222;
+    }
+
+    ol, ul {
+      margin: 10px 0 20px 25px;
+    }
+
+    ul li, ol li {
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f5f5f5;
+    }
+
+    .notes {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background-color: #212c59;
+      color: #ffffff;
+      padding: 60px 80px 30px;
+      font-family: "Poppins", Arial, sans-serif;
+      width: 100%;
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 40px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo img {
+      width: 110px;
+      height: auto;
+    }
+
+    .footer-logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .footer-logo-text h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffde59;
+    }
+
+    .footer-logo-text p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #bfc8f8;
+    }
+
+    .footer-section h3 {
+      color: #ffde59;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .footer-section p {
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #dbe3ff;
+    }
+
+    .footer-section a {
+      color: #6bbcff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #ffde59;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 20px 0 0;
+      font-size: 13px;
+      color: #aab5e3;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        padding: 40px 25px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-logo {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-logo-text {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo" />
+      <span class="school-name">Baesa Adventist Academy</span>
+    </div>
+
+    <input type="checkbox" id="menu-checkbox" />
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <ul>
+      <li><a href="group.html">Announcement</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== BANNER ===== -->
+  <section class="banner">
+    <div class="banner-content">
+      <h1>Tuition and Fees</h1>
+      <p>Academic Year 2024–2025</p>
+    </div>
+  </section>
+
+  <!-- ===== SUBNAV ===== -->
+  <div class="subnav">
+    Office of Admission and Records
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="content">
+    <h2>Application Procedure</h2>
+    <ol>
+      <li>Start your application by preparing the following documents:
+        <ul>
+          <li>Accomplished Application Form (Financial Agreement, School Policies & Health Form)</li>
+          <li>Accomplished ESC Application Form</li>
+          <li>PSA Birth Certificate (Original copy)</li>
+          <li>Report Card (SF 9) from previous School Year (Original copy)</li>
+          <li>Certificate of Good Moral Standing (Original copy)</li>
+          <li>Diploma (for JHS Grade 7 Applicants) (Photocopy)</li>
+          <li>Parents Proof of Income (Certificate of Employment / Indigency / ITR)</li>
+          <li>4 pcs. 2x2 picture with white background</li>
+          <li>Certificate of Completion (for SHS Grade 11 Applicants) (Photocopy)</li>
+        </ul>
+      </li>
+      <li>Submit the required documents indicated above.</li>
+      <li>Once application documents are acknowledged, you may process payments online or in person.</li>
+    </ol>
+
+    <h2>Tuition & Fee Information</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Grade Level</th>
+          <th>Tuition Fee</th>
+          <th>Miscellaneous & Other Fee</th>
+          <th>Total Assessment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Grade 7</td><td>₱21,175.00</td><td>₱14,927.50</td><td>₱36,102.50</td></tr>
+        <tr><td>Grade 8</td><td>₱21,795.73</td><td>₱14,927.50</td><td>₱36,723.23</td></tr>
+        <tr><td>Grade 9</td><td>₱23,298.55</td><td>₱14,927.50</td><td>₱38,226.05</td></tr>
+        <tr><td>Grade 10</td><td>₱25,159.53</td><td>₱16,427.50</td><td>₱41,587.03</td></tr>
+        <tr><td>Grade 11</td><td>₱27,225.00</td><td>₱14,602.50</td><td>₱41,827.50</td></tr>
+        <tr><td>Grade 12</td><td>₱27,225.00</td><td>₱16,452.50</td><td>₱43,677.50</td></tr>
+      </tbody>
+    </table>
+
+    <div class="notes">
+      <ul>
+        <li>Special Fee: ₱3,500.00 for incoming SHS Grade 11 students from public schools.</li>
+        <li>40% down payment required upon enrollment; balance payable monthly up to the sixth month.</li>
+        <li>Qualified JHS ESC Grant applicant gets ₱13,000.00 tuition subsidy.</li>
+        <li>SHS Applicants from Public Schools: ₱22,500.00 subsidy; from Private Schools: ₱18,000.00 subsidy.</li>
+        <li>5% discount on tuition for full payment upon enrollment.</li>
+        <li>Scholarship available for Grade 7 and Grade 11 students with Highest Honors.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="logo1.png" alt="BAC Logo" />
+        <div class="footer-logo-text">
+          <h3>Baesa Adventist Academy</h3>
+          <p>The School that Trains for Service</p>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:admissions@bac.edu.ph">admissions@bac.edu.ph</a></p>
+        <p>Landline: +63 49 541 1211<br>local 2602</p>
+        <p>Baesa, Caloocan City, Philippines</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Records Request</h3>
+        <p>Email: <a href="mailto:registrar@bac.edu.ph">registrar@bac.edu.ph</a></p>
+        <p><a href="#">Records and Admissions</a><br><a href="#">Client Support Portal</a></p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Useful Links</h3>
+        <p><a href="#">Announcement</a></p>
+        <p><a href="#">Academics</a></p>
+        <p><a href="#about">About</a></p>
+        <p><a href="#">Academy</a></p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Social Media</h3>
+        <p><a href="#">BAC Facebook Page</a></p>
+        <p><a href="#">YouTube</a></p>
+        <h3>Privacy Policy</h3>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright ©2025. All Rights Reserved | Baesa Adventist Academy | Baesa, Caloocan City</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               

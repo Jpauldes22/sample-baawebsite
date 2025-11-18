@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Statement - Baesa Adventist Academy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fc;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #004080;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .school-name {
+      margin-left: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .navbar ul li a:hover {
+      background-color: #0066cc;
+    }
+
+    /* Dropdown */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #004080;
+      min-width: 180px;
+      border-radius: 5px;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #0066cc;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Mobile toggle */
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #004080;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      #menu-checkbox:checked~ul {
+        display: flex;
+      }
+
+      .navbar ul li {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Sidebar and layout */
+    .main-content {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 80px);
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #002b5c;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      min-height: 100%;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 25px;
+      text-align: center;
+      color: #ffcc00;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #004080;
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      padding: 50px;
+      background: white;
+    }
+
+    .content h1 {
+      color: #004080;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .mission-box {
+      background-color: #f1f5fb;
+      border-left: 5px solid #004080;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .goals {
+      margin-top: 40px;
+    }
+
+    .goals h2 {
+      color: #b22222;
+      margin-bottom: 10px;
+    }
+
+    .goals p {
+      margin-bottom: 15px;
+      line-height: 1.7;
+    }
+
+    .mission-img {
+      width: 280px;
+      border-radius: 10px;
+      float: right;
+      margin-left: 25px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .mission-img {
+        float: none;
+        width: 100%;
+        margin: 20px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo">
+      <span class="school-name">Baesa Adventist Academy</span>
+    </div>
+
+    <input type="checkbox" id="menu-checkbox">
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <ul>
+      <li><a href="Website.html">Announcement</a></li>
+
+      <li class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">About</a>
+        <div class="dropdown-content">
+          <a href="history.html">History</a>
+          <a href="mission.html" class="active">Mission Statement</a>
+        </div>
+      </li>
+
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main layout -->
+  <div class="main-content">
+    <aside class="sidebar">
+      <h2>About BAA</h2>
+      <a href="history.html">History</a>
+      <a href="mission.html" class="active">Mission Statement</a>
+      <a href="accreditation.html">Accreditation</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="teacher.html">Teachers</a>
+    </aside>
+
+    <section class="content">
+      <h1>Mission Statement</h1>
+      <img src="baa1.jpg" alt="Students" class="mission-img">
+      <div class="mission-box">
+        “Baesa Adventist Academy, a Christ-centered learning institution, is committed to
+        developing students of strong moral character, academic excellence, and spiritual integrity,
+        equipping them to serve God and humanity with purpose and compassion.”
+      </div>
+
+      <div class="goals">
+        <h2>Goals and Philosophy</h2>
+        <p>
+          Baesa Adventist Academy aims to nurture a community where students grow intellectually,
+          spiritually, and socially. Through faith-based education, the academy aspires to cultivate
+          critical thinkers, responsible leaders, and compassionate individuals who will contribute
+          positively to society.
+        </p>
+        <p>
+          The school provides an environment that encourages curiosity, cooperation, and creativity.
+          It values diversity, respect, and service — preparing students not only for academic success,
+          but also for meaningful lives guided by Christian values.
+        </p>
+        <p>
+          BAA continues to uphold its mission to educate for eternity, promoting lifelong learning,
+          humility in leadership, and dedication to serving others in accordance with God’s purpose.
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+
+</html>

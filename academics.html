@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High School Department | Baesa Adventist Academy</title>
+
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #222; line-height: 1.7; background: #fff; }
+
+    /* === NAVBAR (same as previous unified style) === */
+    .navbar {
+      background: #00264d;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .school-name {
+      margin-left: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      background: #0066cc;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #004080;
+      min-width: 180px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #0066cc;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    /* Mobile Menu */
+    @media (max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #004080;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      #menu-checkbox:checked ~ ul {
+        display: flex;
+      }
+
+      .navbar ul li {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* === BANNER === */
+    .banner {
+      background: linear-gradient(to bottom, rgba(0,64,128,0.6), rgba(0,0,0,0.6)), url('baa1.jpg') center/cover no-repeat;
+      height: 350px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      margin-top: 80px;
+    }
+    .banner h1 { font-size: 38px; font-weight: bold; text-shadow: 2px 2px 5px rgba(0,0,0,0.6); }
+
+    /* === MAIN CONTENT === */
+    .hs-section { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+
+    .hs-section h1 {
+      color: #004080; font-size: 26px; margin-bottom: 15px;
+      border-bottom: 2px solid #004080; display: inline-block;
+    }
+
+    /* === PROGRAM LAYOUT === */
+    .program-section {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .program-list {
+      flex: 1;
+      border-right: 2px solid #004080;
+      padding-right: 20px;
+    }
+
+    .program-list a {
+      display: block;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      background: #f4f8ff;
+      border-radius: 5px;
+      font-weight: bold;
+      color: #004080;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .program-list a:hover, .program-list a:focus {
+      background: #004080;
+      color: white;
+    }
+
+    .program-content {
+      flex: 2;
+      background: #f9fbff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      border: 1px solid #ccd5ee;
+    }
+
+    .program-content h3 {
+      color: #002b5c;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .program-content p {
+      color: #444;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .program-content ul {
+      margin-top: 10px;
+      margin-left: 20px;
+      color: #333;
+    }
+
+    @media (max-width: 900px) {
+      .program-section {
+        flex-direction: column;
+      }
+      .program-list {
+        border-right: none;
+        border-bottom: 2px solid #004080;
+        padding-right: 0;
+        padding-bottom: 15px;
+      }
+    }
+
+    /* === FOOTER (unchanged) === */
+    .footer {
+      background-color: #00264d;
+      color: #ffffff;
+      padding: 60px 80px 30px;
+      font-family: "Poppins", Arial, sans-serif;
+      width: 100%;
+      margin-top: 80px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 50px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 40px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo img {
+      width: 110px;
+    }
+
+    .footer-logo-text h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffde59;
+    }
+
+    .footer-logo-text p {
+      font-size: 14px;
+      color: #bfc8f8;
+    }
+
+    .footer-section h3 {
+      color: #ffde59;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-section a {
+      color: #6bbcff;
+      text-decoration: none;
+    }
+
+    .footer-section a:hover {
+      color: #ffde59;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: #aab5e3;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        padding: 40px 25px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-logo {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo" />
+      <span class="school-name">Baesa Adventist Academy</span>
+    </div>
+
+    <input type="checkbox" id="menu-checkbox" />
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <ul>
+      <li><a href="group.html">Announcement</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <h1>High School Department</h1>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section class="hs-section">
+    <h1>High School</h1>
+
+    <div class="program-section">
+      <!-- LEFT SIDE MENU -->
+      <div class="program-list">
+        <a href="#junior">Junior High School</a>
+        <a href="#senior">Senior High School</a>
+      </div>
+
+      <!-- RIGHT SIDE CONTENT -->
+      <div class="program-content">
+        <section id="junior">
+          <h3>Junior High School (Grades 7–10)</h3>
+          <p>Our Junior High program provides a strong academic foundation in science, mathematics, languages, and social studies, integrated with values formation and leadership development.</p>
+        </section>
+
+        <br>
+
+        <section id="senior">
+          <h3>Senior High School (Grades 11–12)</h3>
+          <p>We offer academic strands designed to prepare students for college and career readiness:</p>
+          <ul>
+            <li><strong>STEM</strong> – Science, Technology, Engineering, and Mathematics</li>
+            <li><strong>ABM</strong> – Accountancy, Business, and Management</li>
+            <li><strong>HUMSS</strong> – Humanities and Social Sciences</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="logo1.png" alt="BAC Logo" />
+        <div class="footer-logo-text">
+          <h3>Baesa Adventist Academy</h3>
+          <p>The School that Trains for Service</p>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:admissions@bac.edu.ph">admissions@bac.edu.ph</a></p>
+        <p>Landline: +63 49 541 1211<br>local 2602</p>
+        <p>Baesa, Caloocan City, Philippines</p>
+      </div>
+      <div class="footer-section">
+        <h3>Records Request</h3>
+        <p>Email: <a href="mailto:registrar@bac.edu.ph">registrar@bac.edu.ph</a></p>
+        <p><a href="#">Records and Admissions</a><br><a href="#">Client Support Portal</a></p>
+      </div>
+      <div class="footer-section">
+        <h3>Admissions</h3>
+        <p><a href="#">Requirements</a><br><a href="#">Apply Now</a><br><a href="#">Tuition Fees</a></p>
+      </div>
+      <div class="footer-section">
+        <h3>About</h3>
+        <p><a href="#">History</a><br><a href="#">Mission Statement</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Baesa Adventist Academy. All Rights Reserved.
+    </div>
+  </footer>
+</body>
+</html>

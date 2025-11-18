@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manila Adventist College - Mission & Vision</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fc;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #00264d;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .school-name {
+      margin-left: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .navbar ul li a:hover {
+      background-color: #1d4baf;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #00264d;
+      min-width: 180px;
+      border-radius: 5px;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #e46f2a;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .navbar ul {
+        display: none;
+        flex-direction: column;
+        background: #00264d;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      #menu-checkbox:checked ~ ul {
+        display: flex;
+      }
+
+      .navbar ul li {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Content Layout */
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 40px;
+      background: #ffffff;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 80px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .left, .right {
+      flex: 1;
+      text-align: left;
+    }
+
+    .left h1 {
+      color: #004080;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .left p, .right p {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .italic {
+      font-style: italic;
+      color: #777;
+    }
+
+    h2 {
+      color: #004080;
+      font-size: 22px;
+      margin-top: 40px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .right h2 {
+      margin-top: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+
+    /* Footer (AUP Style) */
+    .footer {
+      background-color: #212C59;
+      color: white;
+      padding: 50px 80px 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 40px;
+    }
+
+    .footer-logo img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo p {
+      margin: 5px 0;
+      font-weight: bold;
+    }
+
+    .footer-subtext {
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .footer-section h3 {
+      color: #ffde59;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .footer-section p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .footer-section a {
+      color: #6bbcff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #ffde59;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      color: #ccc;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .footer {
+        padding: 30px 20px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-logo img {
+        margin: 0 auto 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo1.png" alt="Logo">
+      <span class="school-name">Manila Adventist College</span>
+    </div>
+
+    <input type="checkbox" id="menu-checkbox">
+    <label for="menu-checkbox" class="menu-toggle">☰</label>
+
+    <ul>
+      <li><a href="Website.html">Announcement</a></li>
+      <li class="dropdown">
+        <a href="admission.html">Admission</a>
+        <div class="dropdown-content">
+          <a href="requirements.html">Requirements</a>
+          <a href="apply.html">Apply Now</a>
+          <a href="tuition.html">Tuition Fees</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="#">About</a>
+        <div class="dropdown-content">
+          <a href="history.html">History</a>
+          <a href="mission.html" class="active">Mission Statement</a>
+        </div>
+      </li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="#">Alumni</a></li>
+    </ul>
+  </nav>
+
+  <section class="content">
+    <div class="container">
+      <div class="left">
+        <h1>Baesa Adventist College</h1>
+        <p>
+          Manila Adventist College is part of the worldwide network of the Seventh-day Adventist Church. 
+          This means that we are aligned with the global brand guidelines set by the General Conference.
+        </p>
+        <p class="italic">
+          As a Christian institution, we try to convey the Adventist values that we are true to our mission of 
+          “Equipping students for life and preparing them for eternity.” We share the wisdom of the Bible to students 
+          as well as being open to other culture, religion, language, ethnicity, nationality and race.
+        </p>
+        <h2>Philosophy</h2>
+        <p>
+          Manila Adventist College believes in nurturing noble character, guided by Biblical values and principled choices. 
+          Our educational philosophy embraces the balanced development of the physical, mental, social, and spiritual aspects 
+          of our students, promoting a holistic approach to learning. We instill the ethos of service to humanity, inspiring 
+          students to contribute meaningfully to society. Ultimately, we view education as a lifelong journey, a process that 
+          extends into eternity.
+        </p>
+      </div>
+
+      <div class="right">
+        <h2>Mission</h2>
+        <p>Equipping students for life and preparing them for service</p>
+
+        <h2>Vision</h2>
+        <p>The Center of Excellence in Faith-Based Education</p>
+
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (AUP-STYLE) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="logo1.png" alt="MAC Logo">
+        <p>Baesa Adventist College</p>
+        <p class="footer-subtext">EXCELLENCE | CHARACTER | SERVICE</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: <a href="mailto:admissions@mac.edu.ph">admissions@mac.edu.ph</a></p>
+        <p>Landline: +63 49 541 1211<br>local 2602</p>
+        <p>Baesa, Caloocan City,<br>Philippines</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Records Request</h3>
+        <p>Email: <a href="mailto:registrar@mac.edu.ph">registrar@mac.edu.ph</a></p>
+        <p><a href="#">Records and Admissions</a><br><a href="#">Client Support Portal</a></p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Links</h3>
+        <p><a href="#">MyMACLifeBook</a></p>
+        <p><a href="#">Student Portal</a></p>
+        <p><a href="#">Elementary</a></p>
+        <p><a href="#">Academy</a></p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Social Media</h3>
+        <p><a href="#">MAC Facebook Page</a></p>
+        <p><a href="#">YouTube</a></p>
+
+        <h3>Privacy Policy</h3>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright ©2025. All Rights Reserved | Baesa Adventist College | Baesa, Caloocan City</p>
+    </div>
+  </footer>
+</body>
+</html>

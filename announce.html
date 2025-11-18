@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News and Announcements - AUP</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fff;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ✅ Use ID for the main container */
+    #announcement {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* Buttons aligned to the right */
+    .buttons {
+      margin: 20px 0;
+      text-align: right;
+    }
+
+    .buttons a {
+      background-color: #2b2bdb;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-left: 15px;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    .buttons a:hover {
+      background-color: #1d1dad;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .news-card {
+      background: #f9f9f9;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .news-content {
+      padding: 20px;
+    }
+
+    .news-date {
+      color: #e63946;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .news-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .news-desc {
+      color: #444;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ ID used instead of class -->
+  <div id="announcement">
+    <h1>News and Announcements</h1>
+
+    <div class="buttons">
+      <a href="#">Read More</a>
+      <a href="#">Read the latest issue of AUP HIGHLIGHTS here</a>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <img src="https://via.placeholder.com/400x300?text=Danielle+Ardeza" alt="Danielle Ardeza Top 5">
+        <div class="news-content">
+          <div class="news-date">Sep 30, 2025</div>
+          <div class="news-title">Board Topnotcher Danielle Ardeza Gives Glory to God’s Grace in Her Journey</div>
+          <div class="news-desc">
+            Danielle Ardeza, alumna of the Adventist University of the Philippines, brought pride and inspiration to the AUP community as she clinched the Top 5 spot in the August 2025 Psychologist Licensure Examination. Her success is not only an academic milestone but also a...
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://via.placeholder.com/400x300?text=AUP+Palawan" alt="Adventist College Palawan">
+        <div class="news-content">
+          <div class="news-date">Aug 12, 2025</div>
+          <div class="news-title">AUP Extends Full Support to Newly Inaugurated Adventist College Palawan</div>
+          <div class="news-desc">
+            The University joined the Seventh-day Adventist community in celebrating the inauguration of Adventist College Palawan (ACP), its newly recognized sister institution under the Southern Luzon Philippine Union Mission and within the Southern Asia-Pacific Division...
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://via.placeholder.com/400x300?text=Sola+Gratia+Chorale" alt="Sola Gratia Chorale Wins Grand Prix">
+        <div class="news-content">
+          <div class="news-date">Jul 25, 2025</div>
+          <div class="news-title">Sola Gratia Chorale Wins the 4th Asia Choral Grand Prix, Testifies to God’s Grace Through Music</div>
+          <div class="news-desc">
+            The Sola Gratia Chorale (SGC), representing the Philippines, was declared champion of the 4th Asia Choral Grand Prix held at Victoria Concert Hall, Singapore, on July 24, 2025. Conducted by Cyril Punay, the choir shared the stage with outstanding finalists from South...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
